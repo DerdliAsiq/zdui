@@ -1,4 +1,4 @@
-# zdl_gui
+# zdui
 
 ZDL için tkinter tabanlı pencere ve çizim paketi (`.zdlib`).
 
@@ -11,32 +11,32 @@ ZDL için tkinter tabanlı pencere ve çizim paketi (`.zdlib`).
 ## Kurulum
 
 ```bash
-zdl add github:<kullanici>/zdl-gui@0.1.0
+zdl add github:<kullanici>/zdl-ui@0.1.0
 ```
 
 Veya `zdl.toml` içine ekleyip `zdl install`:
 
 ```toml
 [dependencies]
-zdl_gui = "0.1.0"
+zdui = "0.1.0"
 
 [sources]
-zdl_gui = "github:<kullanici>/zdl-gui"
+zdui = "github:<kullanici>/zdl-ui"
 ```
 
 ## Kullanım
 
 ```zdl
-import zdl_gui
+import zdui
 
 var say = 0
 fn tikla():
     say += 1
     pencere.title("Tıklama: {say}")
 
-let pencere = zdl_gui.app("İlk Pencere", 400, 300)
+let pencere = zdui.app("İlk Pencere", 400, 300)
 let tuval = pencere.canvas()
-zdl_gui.draw_grid(tuval, 400, 300, step=50)
+zdui.draw_grid(tuval, 400, 300, step=50)
 tuval.rectangle(40, 40, 140, 120, fill="skyblue", outline="navy")
 tuval.text(60, 160, "Merhaba ZDL!")
 pencere.label("Butona bas")
@@ -67,5 +67,5 @@ pencere.run()
 
 ```bash
 zdl pack .
-# zdl_gui-0.1.0.zdlib + sha256
+# zdui-0.1.0.zdlib + sha256
 ```

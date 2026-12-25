@@ -1,4 +1,4 @@
-# zdl_gui: `import gui` köprüsü üstünde ZDL dilinde pencere/çizim arayüzü.
+# zdui: `import gui` köprüsü üstünde ZDL dilinde pencere/çizim arayüzü.
 # tkinter gerektirir: CPython ve PyInstaller tek dosya paketinde çalışır.
 
 import gui

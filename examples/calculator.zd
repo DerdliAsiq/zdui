@@ -1,8 +1,8 @@
-# ZDL GUI hesap makinesi (zdl_gui paketiyle)
+# ZDL GUI hesap makinesi (zdui paketiyle)
 # Çalıştırma: python main.py examples/calculator.zd
 # Otomatik deneme: ZDL_GUI_TEST=1 python main.py examples/calculator.zd
 
-import zdl_gui
+import zdui
 
 fn evaluate(text):
     """Güvenli ifade değerlendirici: + - * / ve parantez (eval kullanmaz)."""
@@ -76,7 +76,7 @@ fn evaluate(text):
     return result
 
 fn make_calculator():
-    let win = zdl_gui.app("Hesap Makinesi", 320, 430)
+    let win = zdui.app("Hesap Makinesi", 320, 430)
     let ekran = win.label("0", anchor="e", font=("Consolas", 20), bg="#f5f5f5")
     ekran.grid(row=0, column=0, columnspan=4, padx=8, pady=10, sticky="nsew")
 
