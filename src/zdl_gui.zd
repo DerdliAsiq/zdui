@@ -68,6 +68,18 @@ class Canvas:
     fn clear(self):
         self._v.clear()
 
+    fn config(self, **options):
+        self._v.config(**options)
+
+    fn pack(self, **options):
+        self._v.pack(**options)
+
+    fn grid(self, **options):
+        self._v.grid(**options)
+
+    fn destroy(self):
+        self._v.destroy()
+
 class Button:
     fn __init__(self, widget):
         self._v = widget
@@ -83,6 +95,12 @@ class Button:
 
     fn config(self, **options):
         self._v.config(**options)
+
+    fn pack(self, **options):
+        self._v.pack(**options)
+
+    fn grid(self, **options):
+        self._v.grid(**options)
 
     fn destroy(self):
         self._v.destroy()
@@ -100,6 +118,12 @@ class Label:
     fn config(self, **options):
         self._v.config(**options)
 
+    fn pack(self, **options):
+        self._v.pack(**options)
+
+    fn grid(self, **options):
+        self._v.grid(**options)
+
     fn destroy(self):
         self._v.destroy()
 
@@ -115,6 +139,12 @@ class Entry:
 
     fn config(self, **options):
         self._v.config(**options)
+
+    fn pack(self, **options):
+        self._v.pack(**options)
+
+    fn grid(self, **options):
+        self._v.grid(**options)
 
     fn destroy(self):
         self._v.destroy()

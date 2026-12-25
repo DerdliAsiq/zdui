@@ -51,12 +51,17 @@ pencere.run()
 | `VERSION` | Paket sürümü (`"0.1.0"`) |
 | `app` | `app(title, width, height)` → yeni `Window` |
 | `Window` | `title`, `size`, `canvas`, `label`, `button`, `entry`, `after`, `update`, `run`, `close` |
-| `Canvas` | `line`, `rectangle`, `oval`, `text`, `clear` |
-| `Button` | `text`, `set_text`, `invoke`, `config`, `destroy` |
-| `Label` | `text`, `set_text`, `config`, `destroy` |
-| `Entry` | `value`, `set_value`, `config`, `destroy` |
+| `Canvas` | `line`, `rectangle`, `oval`, `text`, `clear`, `config`, `pack`, `grid`, `destroy` |
+| `Button` | `text`, `set_text`, `invoke`, `config`, `pack`, `grid`, `destroy` |
+| `Label` | `text`, `set_text`, `config`, `pack`, `grid`, `destroy` |
+| `Entry` | `value`, `set_value`, `config`, `pack`, `grid`, `destroy` |
 | `draw_grid` | `draw_grid(canvas, width, height, step, color)` → ızgara çizer |
 | `run_window` | `run_window(title, width, height, setup)` → kurar ve olay döngüsünü başlatır |
+
+## Örnekler
+
+- `examples/hello.zd` — temel pencere, tuval ve buton
+- `examples/calculator.zd` — **hesap makinesi**: güvenli ifade değerlendirici (`eval` kullanmaz), ızgara yerleşimli tuşlar, `C`/`⌫`/parantezler; `ZDL_GUI_TEST=1` ile tuşları otomatik deneyip kapanır
 
 ## Paketleme
 
