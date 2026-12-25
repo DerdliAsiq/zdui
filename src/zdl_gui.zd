@@ -1,0 +1,139 @@
+# zdl_gui: `import gui` köprüsü üstünde ZDL dilinde pencere/çizim arayüzü.
+# tkinter gerektirir: CPython ve PyInstaller tek dosya paketinde çalışır.
+
+import gui
+
+let VERSION = "0.1.0"
+
+fn app(title="ZDL GUI", width=640, height=480):
+    """Yeni bir pencere açar."""
+    return Window(title, width, height)
+
+class Window:
+    fn __init__(self, title="ZDL GUI", width=640, height=480):
+        self._win = gui.Window(title, width, height)
+
+    fn title(self, value=none):
+        if value is none:
+            return self._win.title()
+        self._win.title(value)
+
+    fn size(self, width, height):
+        self._win.size(width, height)
+
+    fn canvas(self, width=none, height=none):
+        if width is none:
+            return Canvas(self._win.canvas())
+        return Canvas(self._win.canvas(width=width, height=height))
+
+    fn label(self, text="", **options):
+        return Label(self._win.label(text, **options))
+
+    fn button(self, text="", on_click=none, **options):
+        if on_click is none:
+            return Button(self._win.button(text, **options))
+        return Button(self._win.button(text, on_click=on_click, **options))
+
+    fn entry(self, text="", **options):
+        return Entry(self._win.entry(text, **options))
+
+    fn after(self, ms, callback):
+        return self._win.after(ms, callback)
+
+    fn update(self):
+        self._win.update()
+
+    fn run(self):
+        self._win.run()
+
+    fn close(self):
+        self._win.close()
+
+class Canvas:
+    fn __init__(self, widget):
+        self._v = widget
+
+    fn line(self, x1, y1, x2, y2, **options):
+        return self._v.line(x1, y1, x2, y2, **options)
+
+    fn rectangle(self, x1, y1, x2, y2, **options):
+        return self._v.rectangle(x1, y1, x2, y2, **options)
+
+    fn oval(self, x1, y1, x2, y2, **options):
+        return self._v.oval(x1, y1, x2, y2, **options)
+
+    fn text(self, x, y, text, **options):
+        return self._v.text(x, y, text, **options)
+
+    fn clear(self):
+        self._v.clear()
+
+class Button:
+    fn __init__(self, widget):
+        self._v = widget
+
+    fn text(self):
+        return self._v.text()
+
+    fn set_text(self, text):
+        self._v.set_text(text)
+
+    fn invoke(self):
+        self._v.invoke()
+
+    fn config(self, **options):
+        self._v.config(**options)
+
+    fn destroy(self):
+        self._v.destroy()
+
+class Label:
+    fn __init__(self, widget):
+        self._v = widget
+
+    fn text(self):
+        return self._v.text()
+
+    fn set_text(self, text):
+        self._v.set_text(text)
+
+    fn config(self, **options):
+        self._v.config(**options)
+
+    fn destroy(self):
+        self._v.destroy()
+
+class Entry:
+    fn __init__(self, widget):
+        self._v = widget
+
+    fn value(self):
+        return self._v.value()
+
+    fn set_value(self, text):
+        self._v.set_value(text)
+
+    fn config(self, **options):
+        self._v.config(**options)
+
+    fn destroy(self):
+        self._v.destroy()
+
+fn draw_grid(canvas, width, height, step=40, color="gray"):
+    """Tuvale ızgara çizer."""
+    var x = step
+    while x < width:
+        canvas.line(x, 0, x, height, fill=color)
+        x += step
+    var y = step
+    while y < height:
+        canvas.line(0, y, width, y, fill=color)
+        y += step
+
+fn run_window(title="ZDL GUI", width=640, height=480, setup=none):
+    """Pencereyi kurar, `setup(win)` çağırır ve olay döngüsünü başlatır."""
+    let win = app(title, width, height)
+    if setup is not none:
+        setup(win)
+    win.run()
+    return win

@@ -1,0 +1,17 @@
+import zdl_gui
+
+var say = 0
+fn tikla():
+    say += 1
+    pencere.title("Tıklama: {say}")
+    etiket.set_text("{say} kez basıldı")
+
+let pencere = zdl_gui.app("Merhaba ZDL", 420, 300)
+let tuval = pencere.canvas()
+zdl_gui.draw_grid(tuval, 420, 300, step=60, color="#dddddd")
+tuval.rectangle(40, 40, 160, 130, fill="skyblue", outline="navy")
+tuval.text(100, 85, "ZDL", fill="navy")
+let etiket = pencere.label("Butona bas")
+let girdi = pencere.entry("adın")
+pencere.button("Bas", on_click=tikla)
+pencere.run()

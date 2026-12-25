@@ -1,0 +1,4 @@
+[package]
+name = "zdl_gui"
+version = "0.1.0"
+zdl = ">=0.6.0"

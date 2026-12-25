@@ -1,0 +1,3 @@
+.zdl/lib/
+*.zdlib
+__pycache__/
