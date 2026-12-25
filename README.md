@@ -67,5 +67,17 @@ pencere.run()
 
 ```bash
 zdl pack .
-# zdui-0.1.0.zdlib + sha256
+# zdui-0.1.0.zdlib + zdui-0.1.0.zdlib.sha256
 ```
+
+## İndirme doğrulaması
+
+Her `.zdlib` arşivinin içinde `SHA256SUMS` (dosyaların özetleri) ve yanında
+`zdui-0.1.0.zdlib.sha256` (arşivin özeti) bulunur:
+
+```bash
+sha256sum -c zdui-0.1.0.zdlib.sha256
+```
+
+`zdl add` / `zdl install` kurulumda iç `SHA256SUMS`'u, GitHub release'inde
+`.zdlib.sha256` asset'i varsa arşiv özetini otomatik doğrular; uyuşmazsa reddeder.

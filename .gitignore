@@ -1,3 +1,4 @@
 .zdl/lib/
 *.zdlib
+!zdui-*.zdlib
 __pycache__/
